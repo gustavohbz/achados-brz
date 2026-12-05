@@ -2,15 +2,19 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f2ed">
-  <title>BRZ Tricks | Skate, tênis e acessórios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>BRZ Tricks — Skate Shop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="topo" id="inicio">
-    <a class="logo" href="#inicio">BRZ<span>TRICKS</span></a>
+    <a class="logo" href="#inicio">BRZ <span>TRICKS</span></a>
 
     <nav aria-label="Categorias">
       <a href="#produtos" data-filter="todos">Tudo</a>
@@ -19,33 +23,38 @@
       <a href="#produtos" data-filter="pecas">Peças de skate</a>
     </nav>
 
-    <a class="botao-adicionar" href="#produtos">Ver produtos</a>
+    <a class="botao topo-botao" href="#produtos">VER VITRINE <span>↗</span></a>
   </header>
 
   <main>
     <section class="destaque">
-      <div>
-        <p class="etiqueta">BRZ TRICKS · FEITA PARA ANDAR</p>
-        <h1>Seu próximo<br><span>rolê começa aqui.</span></h1>
-        <p>Skate, tênis e acessórios para acompanhar você dentro e fora da pista.</p>
-        <a class="link-destaque" href="#produtos">Ver produtos ↓</a>
+      <div class="destaque-texto">
+        <p class="etiqueta"><span></span> BRZ TRICKS · SKATE CULTURE</p>
+        <h1>ESTILO DE RUA.<br><span>FEITO PRA ANDAR.</span></h1>
+        <p class="descricao">
+          Equipamentos, tênis e acessórios para acompanhar cada sessão.
+          Escolha seu próximo setup.
+        </p>
+        <a class="botao destaque-botao" href="#produtos">EXPLORE A VITRINE <span>↓</span></a>
       </div>
 
-      <div class="foto-destaque">
+      <div class="destaque-foto">
         <img
-          src="https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?auto=format&fit=crop&w=1000&q=85"
-          alt="Skatista andando em uma pista"
+          src="https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?auto=format&fit=crop&w=1200&q=85"
+          alt="Skatista em uma pista"
         >
-        <span>PUSH YOUR LIMITS ✳</span>
+        <div class="selo-foto">SKATE<br>EVERY DAY</div>
+        <span class="foto-legenda">BRZ TRICKS — DESDE A RUA</span>
       </div>
     </section>
 
     <section class="vitrine" id="produtos">
-      <div class="titulo-vitrine">
+      <div class="vitrine-cabecalho">
         <div>
-          <p class="etiqueta">EQUIPAMENTO PARA SUA PRÓXIMA SESSÃO</p>
-          <h2>Vitrine BRZ Tricks<span>.</span></h2>
+          <p class="etiqueta">SELEÇÃO BRZ</p>
+          <h2>PRODUTOS EM <span>DESTAQUE</span></h2>
         </div>
+
         <input
           id="busca"
           type="search"
@@ -54,46 +63,137 @@
         >
       </div>
 
-      <div class="filtros">
+      <div class="filtros" aria-label="Filtrar produtos">
         <button class="filtro ativo" data-filter="todos">Todos</button>
         <button class="filtro" data-filter="tenis">Tênis</button>
         <button class="filtro" data-filter="acessorios">Acessórios</button>
         <button class="filtro" data-filter="pecas">Peças de skate</button>
       </div>
 
-      <div class="grade-produtos" id="grade-produtos"></div>
+      <div class="grade-produtos" id="grade-produtos">
+        <article class="produto" data-categoria="tenis">
+          <a
+            class="imagem-produto"
+            href="https://s.shopee.com.br/9fMzFtKYMj"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=85"
+              alt="Tênis de skate"
+              loading="lazy"
+            >
+            <span class="selo-desconto" data-original="499.90" data-preco="379.90"></span>
+          </a>
+          <p class="categoria-produto">TÊNIS</p>
+          <h3>Tênis clássico de skate</h3>
+          <div class="precos">
+            <span class="preco-original">R$ 499,90</span>
+            <strong class="preco-desconto">R$ 379,90</strong>
+          </div>
+          <a class="botao-comprar" href="https://s.shopee.com.br/9fMzFtKYMj" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a>
+        </article>
+
+        <article class="produto" data-categoria="pecas">
+          <a class="imagem-produto" href="https://www.mercadolivre.com.br/" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?auto=format&fit=crop&w=700&q=85"
+              alt="Skate em uma pista"
+              loading="lazy"
+            >
+            <span class="selo-desconto" data-original="399.90" data-preco="319.90"></span>
+          </a>
+          <p class="categoria-produto">PEÇAS DE SKATE</p>
+          <h3>Shape Maple Street 8.0</h3>
+          <div class="precos">
+            <span class="preco-original">R$ 399,90</span>
+            <strong class="preco-desconto">R$ 319,90</strong>
+          </div>
+          <a class="botao-comprar" href="https://www.mercadolivre.com.br/" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a>
+        </article>
+
+        <article class="produto" data-categoria="acessorios">
+          <a class="imagem-produto" href="https://shopee.com.br/" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=700&q=85"
+              alt="Boné preto"
+              loading="lazy"
+            >
+            <span class="selo-desconto" data-original="149.90" data-preco="119.90"></span>
+          </a>
+          <p class="categoria-produto">ACESSÓRIOS</p>
+          <h3>Boné BRZ aba curva</h3>
+          <div class="precos">
+            <span class="preco-original">R$ 149,90</span>
+            <strong class="preco-desconto">R$ 119,90</strong>
+          </div>
+          <a class="botao-comprar" href="https://shopee.com.br/" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a>
+        </article>
+
+        <article class="produto" data-categoria="pecas">
+          <a class="imagem-produto" href="https://www.mercadolivre.com.br/" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://images.unsplash.com/photo-1559311648-add9b1f9b7b8?auto=format&fit=crop&w=700&q=85"
+              alt="Equipamento de skate"
+              loading="lazy"
+            >
+            <span class="selo-desconto" data-original="89.90" data-preco="69.90"></span>
+          </a>
+          <p class="categoria-produto">PEÇAS DE SKATE</p>
+          <h3>Kit de rolamentos ABEC 7</h3>
+          <div class="precos">
+            <span class="preco-original">R$ 89,90</span>
+            <strong class="preco-desconto">R$ 69,90</strong>
+          </div>
+          <a class="botao-comprar" href="https://www.mercadolivre.com.br/" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a>
+        </article>
+
+        <article class="produto" data-categoria="tenis">
+          <a class="imagem-produto" href="https://shopee.com.br/" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85"
+              alt="Tênis vermelho"
+              loading="lazy"
+            >
+            <span class="selo-desconto" data-original="459.90" data-preco="349.90"></span>
+          </a>
+          <p class="categoria-produto">TÊNIS</p>
+          <h3>Tênis street cano baixo</h3>
+          <div class="precos">
+            <span class="preco-original">R$ 459,90</span>
+            <strong class="preco-desconto">R$ 349,90</strong>
+          </div>
+          <a class="botao-comprar" href="https://shopee.com.br/" target="_blank" rel="noopener noreferrer">COMPRAR ↗</a>
+        </article>
+      </div>
+
       <p class="vazio" id="mensagem-vazia" hidden>Nenhum produto encontrado.</p>
     </section>
 
     <section class="chamada">
-      <h2>Pronto para o próximo rolê?</h2>
-      <a class="botao-adicionar" href="#produtos">Explorar vitrine ↗</a>
+      <p>DO SEU JEITO. NO SEU TEMPO. NA SUA SESSÃO.</p>
+      <a class="botao chamada-botao" href="#produtos">ESCOLHA SEU SETUP ↗</a>
     </section>
   </main>
 
   <footer id="sobre">
     <div class="rodape-conteudo">
       <div>
-        <a class="logo logo-rodape" href="#inicio">BRZ<span>TRICKS</span></a>
-        <p>
-          Criado e idealizado por
-          <a href="https://instagram.com/gustavohsbb" target="_blank" rel="noreferrer">
-            @gustavohsbb
-          </a>
-        </p>
+        <a class="logo logo-rodape" href="#inicio">BRZ <span>TRICKS</span></a>
+        <p>Criado e idealizado por <a href="https://instagram.com/gustavohsbb" target="_blank" rel="noreferrer">@gustavohsbb</a></p>
       </div>
 
       <div class="acesso-rapido">
-        <strong>Acesso rápido</strong>
+        <strong>NAVEGUE</strong>
         <a href="#inicio">Início</a>
         <a href="#produtos">Produtos</a>
-        <a href="#sobre">Sobre</a>
+        <a href="#sobre">Sobre a BRZ</a>
       </div>
     </div>
 
     <div class="rodape-final">
       <span>© 2026 BRZ Tricks. Feito para quem vive o skate.</span>
-      <a href="#inicio">Voltar ao topo ↑</a>
+      <a href="#inicio">VOLTAR AO TOPO ↑</a>
     </div>
   </footer>
 </body>

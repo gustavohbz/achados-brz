@@ -1,12 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
-
 :root {
-  --fundo: #f4f2ed;
-  --texto: #171a17;
-  --verde: #c8f169;
-  --cinza: #777a73;
-  --linha: #deddd6;
-  --rodape: #202a22;
+  --fundo: #0d0d0d;
+  --painel: #151515;
+  --painel-claro: #1d1d1d;
+  --texto: #f7f7f5;
+  --texto-suave: #a3a3a0;
+  --ambar: #e8a344;
+  --borda: #303030;
+  --rodape: #080808;
+  --fonte-display: "Bebas Neue", Impact, sans-serif;
+  --fonte-texto: "Barlow", Arial, sans-serif;
 }
 
 * {
@@ -21,7 +23,7 @@ body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--fonte-texto);
 }
 
 a {
@@ -30,8 +32,7 @@ a {
 }
 
 button,
-input,
-select {
+input {
   font: inherit;
 }
 
@@ -40,179 +41,238 @@ button {
 }
 
 .topo {
-  min-height: 76px;
-  padding: 0 6%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: 72px;
+  padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  border-bottom: 1px solid var(--linha);
+  gap: 26px;
+  border-bottom: 1px solid var(--borda);
+  background: rgb(13 13 13 / 94%);
+  backdrop-filter: blur(12px);
 }
 
 .logo {
-  font: 700 23px "Space Grotesk", sans-serif;
-  letter-spacing: -1.5px;
+  font: 32px/1 var(--fonte-display);
+  letter-spacing: 1px;
   white-space: nowrap;
 }
 
 .logo span {
-  margin-left: 5px;
-  color: #758f45;
+  color: var(--ambar);
 }
 
 .topo nav {
   display: flex;
-  gap: 30px;
+  gap: 28px;
 }
 
 .topo nav a {
-  color: #575a53;
-  font-size: 14px;
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s;
 }
 
 .topo nav a:hover,
 .topo nav a.ativo {
+  color: var(--ambar);
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--ambar);
   color: #111;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  transition: transform 0.2s, background 0.2s;
 }
 
-.botao-adicionar {
-  display: inline-block;
-  padding: 12px 17px;
-  border: 0;
-  border-radius: 5px;
-  background: var(--texto);
-  color: white;
-  font-weight: 700;
-  white-space: nowrap;
+.botao:hover {
+  transform: translateY(-2px);
+  background: #f4b65f;
 }
 
-.botao-adicionar:hover {
-  background: #414b3d;
+.topo-botao span {
+  font-size: 16px;
 }
 
 .destaque {
-  min-height: 485px;
-  padding: 60px 8%;
+  min-height: 500px;
+  padding: 68px 8%;
   display: grid;
   grid-template-columns: 1fr 0.9fr;
   align-items: center;
   gap: 7%;
+  background:
+    radial-gradient(ellipse at 80% 50%, rgb(232 163 68 / 8%), transparent 45%),
+    var(--fundo);
 }
 
 .etiqueta {
-  margin: 0 0 16px;
-  color: var(--cinza);
-  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: var(--ambar);
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.6px;
+}
+
+.etiqueta span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ambar);
+  box-shadow: 0 0 12px var(--ambar);
 }
 
 .destaque h1 {
   margin: 0;
-  font: 700 clamp(42px, 6vw, 76px)/0.98 "Space Grotesk", sans-serif;
-  letter-spacing: -4px;
+  font: 400 clamp(54px, 7vw, 92px)/0.88 var(--fonte-display);
+  letter-spacing: 1px;
 }
 
 .destaque h1 span {
-  color: #839c55;
+  color: var(--ambar);
 }
 
-.destaque > div:first-child > p:not(.etiqueta) {
-  max-width: 390px;
-  margin: 22px 0;
-  color: #62655e;
-  line-height: 1.7;
+.descricao {
+  max-width: 410px;
+  margin: 24px 0;
+  color: var(--texto-suave);
+  font-size: 16px;
+  line-height: 1.65;
 }
 
-.link-destaque {
-  display: inline-block;
-  margin-top: 14px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid;
-  font-weight: 700;
+.destaque-botao {
+  margin-top: 5px;
 }
 
-.foto-destaque {
-  height: 340px;
+.destaque-foto {
+  height: 350px;
   position: relative;
   overflow: hidden;
-  background: #b8b9aa;
+  border: 1px solid #36312a;
+  background: var(--painel);
 }
 
-.foto-destaque img {
+.destaque-foto::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(0deg, rgb(0 0 0 / 55%), transparent 50%);
+  pointer-events: none;
+}
+
+.destaque-foto img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: saturate(0.75) contrast(1.08);
 }
 
-.foto-destaque span {
+.selo-foto {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
-  padding: 13px;
-  background: var(--verde);
-  font: 700 14px "Space Grotesk", sans-serif;
-  transform: rotate(-5deg);
+  z-index: 1;
+  top: 18px;
+  right: 18px;
+  padding: 12px 14px;
+  background: var(--ambar);
+  color: #111;
+  font: 26px/0.9 var(--fonte-display);
+  transform: rotate(4deg);
+}
+
+.foto-legenda {
+  position: absolute;
+  z-index: 1;
+  bottom: 17px;
+  left: 18px;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
 
 .vitrine {
-  padding: 70px 6% 90px;
+  padding: 78px 7% 90px;
+  background: #111;
 }
 
-.titulo-vitrine {
+.vitrine-cabecalho {
   display: flex;
   align-items: end;
   justify-content: space-between;
-  gap: 20px;
+  gap: 22px;
 }
 
-.titulo-vitrine h2,
-.chamada h2 {
+.vitrine-cabecalho .etiqueta {
+  margin-bottom: 8px;
+}
+
+.vitrine-cabecalho h2 {
   margin: 0;
-  font: 700 clamp(30px, 4vw, 45px) "Space Grotesk", sans-serif;
-  letter-spacing: -2px;
+  font: 42px/1 var(--fonte-display);
+  letter-spacing: 0.5px;
 }
 
-.titulo-vitrine h2 span {
-  color: #859d58;
+.vitrine-cabecalho h2 span {
+  color: var(--ambar);
 }
 
 #busca {
-  width: min(260px, 40vw);
+  width: min(270px, 45vw);
   padding: 12px 14px;
-  border: 1px solid var(--linha);
-  border-radius: 4px;
-  background: transparent;
-  outline-color: #839c55;
+  border: 1px solid var(--borda);
+  border-radius: 2px;
+  background: var(--painel);
+  color: var(--texto);
+  outline-color: var(--ambar);
+}
+
+#busca::placeholder {
+  color: #777;
 }
 
 .filtros {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
-  margin: 28px 0;
+  margin: 27px 0;
 }
 
 .filtro {
   padding: 9px 15px;
-  border: 1px solid var(--linha);
-  border-radius: 30px;
+  border: 1px solid var(--borda);
+  border-radius: 2px;
   background: transparent;
-  color: #64665f;
-  font-size: 13px;
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
 }
 
-.filtro.ativo,
-.filtro:hover {
-  border-color: var(--texto);
-  background: var(--texto);
-  color: white;
+.filtro:hover,
+.filtro.ativo {
+  border-color: var(--ambar);
+  background: var(--ambar);
+  color: #111;
 }
 
 .grade-produtos {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 22px 15px;
+  gap: 24px 16px;
 }
 
 .produto {
@@ -221,20 +281,24 @@ button {
 
 .imagem-produto {
   position: relative;
-  aspect-ratio: 0.85;
+  display: block;
+  aspect-ratio: 0.84;
   overflow: hidden;
-  background: #e5e2da;
+  border: 1px solid var(--borda);
+  background: var(--painel);
 }
 
 .imagem-produto img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s;
+  filter: saturate(0.8);
+  transition: transform 0.35s, filter 0.35s;
 }
 
 .produto:hover .imagem-produto img {
-  transform: scale(1.04);
+  transform: scale(1.05);
+  filter: saturate(1);
 }
 
 .selo-desconto {
@@ -242,43 +306,45 @@ button {
   top: 10px;
   left: 10px;
   padding: 7px 9px;
-  border-radius: 2px;
-  background: var(--verde);
+  background: var(--ambar);
+  color: #111;
   font-size: 11px;
   font-weight: 800;
 }
 
-.produto h3 {
-  min-height: 40px;
-  margin: 13px 0 7px;
-  font-size: 14px;
-  line-height: 1.4;
+.categoria-produto {
+  margin: 13px 0 5px;
+  color: var(--ambar);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
 }
 
-.categoria-produto {
-  color: var(--cinza);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+.produto h3 {
+  min-height: 40px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .precos {
   display: flex;
-  align-items: center;
+  align-items: baseline;
+  flex-wrap: wrap;
   gap: 9px;
-  margin: 8px 0 12px;
+  margin: 10px 0 13px;
 }
 
 .preco-original {
-  color: #777;
+  color: #92928e;
   font-size: 12px;
-  text-decoration: underline;
-  text-decoration-color: #a5a59e;
+  text-decoration: line-through;
 }
 
 .preco-desconto {
-  font-size: 16px;
+  color: var(--texto);
+  font-size: 17px;
   font-weight: 800;
 }
 
@@ -286,86 +352,106 @@ button {
   display: block;
   width: 100%;
   padding: 11px;
-  border: 0;
-  background: var(--texto);
-  color: white;
-  font-weight: 700;
+  border: 1px solid var(--ambar);
+  background: transparent;
+  color: var(--ambar);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
   text-align: center;
+  transition: background 0.2s, color 0.2s;
 }
 
 .botao-comprar:hover {
-  background: #536344;
+  background: var(--ambar);
+  color: #111;
 }
 
 .vazio {
-  padding: 45px 0;
-  color: var(--cinza);
+  padding: 40px 0;
+  color: var(--texto-suave);
 }
 
 .chamada {
-  padding: 46px 7%;
+  padding: 34px 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: var(--verde);
+  border-top: 1px solid #393027;
+  border-bottom: 1px solid #393027;
+  background: #17130e;
 }
 
-.chamada h2 {
-  font-size: clamp(23px, 4vw, 38px);
+.chamada p {
+  margin: 0;
+  color: var(--ambar);
+  font: 28px/1 var(--fonte-display);
+  letter-spacing: 1px;
+}
+
+.chamada-botao {
+  flex-shrink: 0;
 }
 
 footer {
-  padding: 48px 7% 20px;
+  padding: 45px 7% 20px;
   background: var(--rodape);
-  color: white;
+  color: var(--texto);
 }
 
 .rodape-conteudo {
   display: flex;
   justify-content: space-between;
   gap: 30px;
-  padding-bottom: 35px;
+  padding-bottom: 32px;
 }
 
 .logo-rodape {
-  color: white;
-}
-
-.logo-rodape span {
-  color: var(--verde);
+  font-size: 30px;
 }
 
 .rodape-conteudo p {
-  color: #c2c8bd;
+  color: var(--texto-suave);
   font-size: 13px;
 }
 
 .rodape-conteudo p a {
-  color: var(--verde);
+  color: var(--ambar);
 }
 
 .acesso-rapido {
   display: grid;
   grid-template-columns: repeat(2, auto);
-  gap: 10px 25px;
   align-content: start;
+  gap: 10px 24px;
   font-size: 13px;
 }
 
 .acesso-rapido strong {
   grid-column: 1 / -1;
   margin-bottom: 4px;
-  color: var(--verde);
+  color: var(--ambar);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.acesso-rapido a {
+  color: var(--texto-suave);
+}
+
+.acesso-rapido a:hover,
+.rodape-final a:hover {
+  color: var(--ambar);
 }
 
 .rodape-final {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  padding-top: 18px;
-  border-top: 1px solid #465047;
-  color: #b9c0b6;
+  padding-top: 17px;
+  border-top: 1px solid var(--borda);
+  color: #8a8a86;
   font-size: 11px;
 }
 
@@ -386,7 +472,7 @@ footer {
 @media (max-width: 680px) {
   .topo {
     min-height: auto;
-    padding: 17px 5%;
+    padding: 16px 5%;
     flex-wrap: wrap;
   }
 
@@ -394,17 +480,17 @@ footer {
     order: 3;
     width: 100%;
     overflow-x: auto;
-    padding: 4px 0;
+    padding: 5px 0;
   }
 
   .topo nav a {
-    white-space: nowrap;
+    flex-shrink: 0;
     font-size: 12px;
   }
 
-  .botao-adicionar {
-    padding: 10px;
-    font-size: 12px;
+  .topo-botao {
+    padding: 10px 12px;
+    font-size: 10px;
   }
 
   .destaque {
@@ -413,23 +499,18 @@ footer {
   }
 
   .destaque h1 {
-    letter-spacing: -2px;
+    font-size: clamp(56px, 15vw, 78px);
   }
 
-  .foto-destaque {
+  .destaque-foto {
     height: 260px;
   }
 
   .vitrine {
-    padding: 50px 5%;
+    padding: 55px 5%;
   }
 
-  .grade-produtos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 12px;
-  }
-
-  .titulo-vitrine {
+  .vitrine-cabecalho {
     align-items: start;
     flex-direction: column;
   }
@@ -438,9 +519,18 @@ footer {
     width: 100%;
   }
 
+  .grade-produtos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+
   .chamada {
     align-items: start;
     flex-direction: column;
+  }
+
+  .chamada p {
+    font-size: 25px;
   }
 
   .rodape-conteudo {
